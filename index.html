@@ -1,0 +1,553 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10172a">
+
+<title>SMART TRAVEL 2.0</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0b1120;
+    color: white;
+}
+
+header {
+    padding: 28px 15px;
+    text-align: center;
+    background: linear-gradient(135deg,#101d38,#174b65);
+}
+
+.logo {
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: #48dfbd;
+    font-weight: bold;
+}
+
+header h1 {
+    margin: 10px 0;
+    font-size: clamp(27px,5vw,40px);
+}
+
+header p {
+    color: #b8c9dc;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    padding: 20px;
+}
+
+.section-title {
+    margin-top: 25px;
+    margin-bottom: 12px;
+    color: #dce8f5;
+    font-size: 17px;
+}
+
+.modes {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+}
+
+.mode {
+    border: 2px solid #293951;
+    background: #151f33;
+    color: white;
+    border-radius: 16px;
+    padding: 18px 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.mode:hover {
+    border-color: #48dfbd;
+    transform: translateY(-2px);
+}
+
+.mode.active {
+    border-color: #48dfbd;
+    background: #153b3b;
+    box-shadow: 0 0 15px #48dfbd20;
+}
+
+.emoji {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.mode strong {
+    display: block;
+    font-size: 16px;
+}
+
+.mode small {
+    color: #a8b9cb;
+    display: block;
+    margin-top: 6px;
+}
+
+.panel {
+    background: #151f33;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 17px;
+    border: 1px solid #293951;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    margin-top: 15px;
+    color: #cbd8e7;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    margin-top: 7px;
+    background: #0b1425;
+    border: 1px solid #34445c;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+}
+
+input:focus, select:focus {
+    outline: 2px solid #48dfbd;
+}
+
+.row-input {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+button.calculate {
+    width: 100%;
+    border: none;
+    background: linear-gradient(90deg,#16b995,#48dfbd);
+    color: #071b1a;
+    font-weight: bold;
+    font-size: 17px;
+    padding: 17px;
+    border-radius: 12px;
+    margin-top: 23px;
+    cursor: pointer;
+}
+
+button.calculate:hover {
+    filter: brightness(1.1);
+}
+
+button.clear {
+    width: 100%;
+    background: #26354b;
+    color: white;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+#resultados {
+    display: none;
+    margin-top: 25px;
+}
+
+.result-heading {
+    padding: 15px 0;
+}
+
+.result-heading h2 {
+    margin-bottom: 5px;
+}
+
+.result-heading p {
+    color: #9fb2c9;
+    font-size: 13px;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+}
+
+.result-card {
+    background: #17263c;
+    border: 1px solid #34445c;
+    padding: 17px;
+    border-radius: 15px;
+    min-width: 0;
+}
+
+.result-card h3 {
+    margin: 0 0 12px;
+    font-size: 17px;
+}
+
+.result-card .main-number {
+    font-size: 25px;
+    font-weight: bold;
+    color: #48dfbd;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.result-card p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #c1d0df;
+    margin: 5px 0;
+}
+
+.result-card.featured {
+    border-color: #48dfbd;
+}
+
+.disclaimer {
+    font-size: 12px;
+    color: #8fa2ba;
+    line-height: 1.6;
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #73869e;
+    font-size: 12px;
+}
+
+@media(max-width:480px) {
+    .container {
+        padding: 13px;
+    }
+
+    .mode {
+        padding: 15px 10px;
+    }
+
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .row-input {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SMART TECHNOLOGY</div>
+    <h1>SMART TRAVEL 2.0</h1>
+    <p>Calcula. Compara. Planifica tu recorrido.</p>
+</header>
+
+<main class="container">
+
+    <h2 class="section-title">01. Selecciona tu modo de transporte</h2>
+
+    <div class="modes">
+
+        <button class="mode active" data-mode="auto" onclick="seleccionar('auto')">
+            <span class="emoji">🚗</span>
+            <strong>Auto</strong>
+            <small>Tiempo y gasolina</small>
+        </button>
+
+        <button class="mode" data-mode="caminar" onclick="seleccionar('caminar')">
+            <span class="emoji">🚶</span>
+            <strong>Caminar</strong>
+            <small>Tiempo y pasos</small>
+        </button>
+
+        <button class="mode" data-mode="correr" onclick="seleccionar('correr')">
+            <span class="emoji">🏃</span>
+            <strong>Correr</strong>
+            <small>Tiempo y pasos</small>
+        </button>
+
+        <button class="mode" data-mode="trotar" onclick="seleccionar('trotar')">
+            <span class="emoji">👟</span>
+            <strong>Trotar</strong>
+            <small>Tiempo y pasos</small>
+        </button>
+
+        <button class="mode" data-mode="bici" onclick="seleccionar('bici')">
+            <span class="emoji">🚲</span>
+            <strong>Bicicleta</strong>
+            <small>Tiempo y velocidad</small>
+        </button>
+
+        <button class="mode" data-mode="completo" onclick="seleccionar('completo')">
+            <span class="emoji">🌎</span>
+            <strong>Modo completo</strong>
+            <small>Comparar todos</small>
+        </button>
+
+    </div>
+
+    <section class="panel">
+
+        <h2 class="section-title">02. Datos del recorrido</h2>
+
+        <label>Introduce la distancia</label>
+
+        <div class="row-input">
+            <input type="number" id="distancia"
+            placeholder="Ej. 2500" min="0" step="any">
+
+            <select id="unidad">
+                <option value="m">Metros (m)</option>
+                <option value="km">Kilómetros (km)</option>
+            </select>
+        </div>
+
+        <div id="autoOptions">
+
+            <label>Consumo del automóvil (litros / 100 km)</label>
+            <input type="number" id="consumo" value="8" min="0.1" step="any">
+
+            <label>Velocidad promedio del automóvil (km/h)</label>
+            <input type="number" id="velAuto" value="60" min="1" step="any">
+
+        </div>
+
+        <button class="calculate" onclick="calcular()">
+            ⚡ CALCULAR MI RECORRIDO
+        </button>
+
+        <button class="clear" onclick="limpiar()">
+            ↻ Reiniciar calculadora
+        </button>
+
+    </section>
+
+    <section id="resultados">
+
+        <div class="result-heading">
+            <h2>📊 Tu reporte de viaje</h2>
+            <p id="resumen"></p>
+        </div>
+
+        <div class="result-grid" id="tarjetas"></div>
+
+        <p class="disclaimer">
+            IMPORTANTE: Los resultados son aproximados.
+            Las velocidades son valores de referencia.
+            Los pasos dependen de la longitud individual de cada paso.
+            El consumo de combustible depende del vehículo,
+            tráfico, terreno y condiciones del recorrido.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    SMART TRAVEL 2.0 · CALCULADORA MULTIPLATAFORMA
+</footer>
+
+<script>
+
+let modoActual = "auto";
+
+const transportes = {
+    caminar: {
+        nombre: "Caminar",
+        icono: "🚶",
+        velocidad: 5,
+        paso: 0.75
+    },
+
+    correr: {
+        nombre: "Correr",
+        icono: "🏃",
+        velocidad: 10,
+        paso: 1.20
+    },
+
+    trotar: {
+        nombre: "Trotar",
+        icono: "👟",
+        velocidad: 8,
+        paso: 1.00
+    },
+
+    bici: {
+        nombre: "Bicicleta",
+        icono: "🚲",
+        velocidad: 15
+    }
+};
+
+function seleccionar(modo) {
+
+    modoActual = modo;
+
+    document.querySelectorAll(".mode").forEach(boton => {
+        boton.classList.toggle(
+            "active",
+            boton.dataset.mode === modo
+        );
+    });
+
+    document.getElementById("autoOptions").style.display =
+        (modo === "auto" || modo === "completo")
+        ? "block" : "none";
+
+    document.getElementById("resultados").style.display = "none";
+}
+
+function tarjeta(titulo, numero, detalles, icono) {
+
+    return `
+    <article class="result-card">
+        <h3>${icono} ${titulo}</h3>
+        <div class="main-number">${numero}</div>
+        ${detalles.map(d => `<p>${d}</p>`).join("")}
+    </article>`;
+}
+
+function calcular() {
+
+    let valor = document.getElementById("distancia").value;
+    let distancia = Number(valor);
+
+    if (valor.trim() === "" || !Number.isFinite(distancia) || distancia <= 0) {
+        alert("Introduce una distancia válida mayor que cero.");
+        return;
+    }
+
+    let unidad = document.getElementById("unidad").value;
+
+    let km = unidad === "m" ? distancia / 1000 : distancia;
+    let metros = km * 1000;
+
+    let tarjetasHTML = "";
+
+    let resumen = `${metros.toLocaleString("es-MX", {
+        maximumFractionDigits: 2
+    })} metros · ${km.toFixed(3)} kilómetros`;
+
+    // AUTO
+
+    if (modoActual === "auto" || modoActual === "completo") {
+
+        let consumo = Number(document.getElementById("consumo").value);
+        let velocidad = Number(document.getElementById("velAuto").value);
+
+        if (!Number.isFinite(consumo) || consumo <= 0 ||
+            !Number.isFinite(velocidad) || velocidad <= 0) {
+            alert("Revisa el consumo y la velocidad del auto.");
+            return;
+        }
+
+        let gasolina = km * consumo / 100;
+        let tiempo = km / velocidad * 60;
+
+        tarjetasHTML += tarjeta(
+            "Automóvil",
+            gasolina.toFixed(2) + " L",
+            [
+                "Distancia: " + km.toFixed(2) + " km",
+                "Tiempo: " + tiempo.toFixed(2) + " minutos",
+                "Velocidad: " + velocidad + " km/h",
+                "Consumo configurado: " + consumo + " L/100 km"
+            ],
+            "🚗"
+        );
+    }
+
+    // OTROS TRANSPORTES
+
+    for (let clave of Object.keys(transportes)) {
+
+        if (modoActual !== clave && modoActual !== "completo") {
+            continue;
+        }
+
+        let t = transportes[clave];
+
+        let tiempo = km / t.velocidad * 60;
+
+        let detalles = [
+            "Distancia: " + km.toFixed(2) + " km",
+            "Tiempo estimado: " + tiempo.toFixed(2) + " minutos",
+            "Velocidad promedio: " + t.velocidad + " km/h"
+        ];
+
+        let principal = tiempo.toFixed(2) + " min";
+
+        if (t.paso) {
+            let pasos = Math.round(metros / t.paso);
+
+            detalles.push(
+                "Pasos aproximados: " +
+                pasos.toLocaleString("es-MX")
+            );
+
+            principal = pasos.toLocaleString("es-MX") + " pasos";
+        }
+
+        tarjetasHTML += tarjeta(
+            t.nombre,
+            principal,
+            detalles,
+            t.icono
+        );
+    }
+
+    document.getElementById("resumen").textContent =
+        modoActual === "completo"
+        ? "Comparación de todos los medios de transporte."
+        : "Resultados para: " +
+          (modoActual === "auto" ? "Automóvil" :
+          transportes[modoActual].nombre);
+
+    document.getElementById("tarjetas").innerHTML =
+        tarjetasHTML;
+
+    document.getElementById("resultados").style.display = "block";
+
+    document.getElementById("resultados").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function limpiar() {
+
+    document.getElementById("distancia").value = "";
+    document.getElementById("unidad").value = "m";
+    document.getElementById("consumo").value = "8";
+    document.getElementById("velAuto").value = "60";
+
+    seleccionar("auto");
+}
+
+</script>
+
+</body>
+</html>
